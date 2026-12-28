@@ -16,9 +16,19 @@ jobs:
           git fetch https://github.com/alandtse/CommonLibSSE-NG --tags
           git checkout v16.13.0
           git submodule update --init --recursive
-      - name: Build
+      - name: Remove duplicate headers
+        shell: bash
         run: |
-          xmake f -y
+          find src/RE -name '*.h' | while read -r f; do
+            if [ -f "lib/commonlibsse-ng/include/${f#src/}" ]; then
+              echo "Removing $f"
+              rm "$f"
+            fi
+          done
+      - name: Build
+        shell: bash
+        run: |
+          xmake f -y --vs_toolset=14.44
           xmake build -y
       - uses: actions/upload-artifact@v4
         with:
