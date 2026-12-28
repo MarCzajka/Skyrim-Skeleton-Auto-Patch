@@ -1,0 +1,37 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: xmake-io/github-action-setup-xmake@v1
+      - name: Update CommonLibSSE-NG
+        shell: bash
+        run: |
+          dir=$(git config -f .gitmodules --get-regexp path | grep -i commonlib | awk '{print $2}')
+          cd "$dir"
+          git fetch https://github.com/alandtse/CommonLibSSE-NG --tags
+          git checkout v16.13.0
+          git submodule update --init --recursive
+      - name: Build serde-hkx library
+        shell: bash
+        env:
+          RUSTFLAGS: -C target-feature=-crt-static
+        run: |
+          rustup toolchain install stable --profile minimal
+          git clone https://github.com/SARDONYX-sard/serde-hkx.git
+          cd serde-hkx
+          git checkout 3f53c0596dd916c964d7efe71fb514cc74430a51
+          cargo +stable build --release --locked -p serde_hkx_ffi
+          cp target/release/serde_hkx_ffi.lib ../lib/serdehkx/
+      - name: Build
+        run: |
+          xmake f -y
+          xmake build -y
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin
+          path: build/**/*.dll
