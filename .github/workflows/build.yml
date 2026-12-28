@@ -19,7 +19,7 @@ jobs:
       - name: Remove duplicate headers
         shell: bash
         run: |
-          find src/RE -name '*.h' ! -name 'hkbCharacterData.h' | while read -r f; do
+          find src/RE -name '*.h' ! -name 'hkbCharacterData.h' ! -name 'hkbVariableBindingSet.h' | while read -r f; do
             if [ -f "lib/commonlibsse-ng/include/${f#src/}" ]; then
               echo "Removing $f"
               rm "$f"
