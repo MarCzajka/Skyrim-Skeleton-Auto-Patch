@@ -25,6 +25,9 @@ jobs:
               rm "$f"
             fi
           done
+      - name: Show header
+        shell: bash
+        run: cat lib/commonlibsse-ng/include/RE/H/hkbVariableValueSet.h
       - name: Build
         run: |
           Remove-Item Env:GITHUB_ACTIONS
