@@ -16,17 +16,6 @@ jobs:
           git fetch https://github.com/alandtse/CommonLibSSE-NG --tags
           git checkout v16.13.0
           git submodule update --init --recursive
-      - name: Build serde-hkx library
-        shell: bash
-        env:
-          RUSTFLAGS: -C target-feature=-crt-static
-        run: |
-          rustup toolchain install stable --profile minimal
-          git clone https://github.com/SARDONYX-sard/serde-hkx.git
-          cd serde-hkx
-          git checkout 3f53c0596dd916c964d7efe71fb514cc74430a51
-          cargo +stable build --release --locked -p serde_hkx_ffi
-          cp target/release/serde_hkx_ffi.lib ../lib/serdehkx/
       - name: Build
         run: |
           xmake f -y
