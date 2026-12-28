@@ -26,7 +26,6 @@ jobs:
             fi
           done
       - name: Build
-        shell: bash
         run: |
           xmake f -y --vs_toolset=14.44
           xmake build -y
