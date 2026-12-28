@@ -94,7 +94,7 @@ namespace SkeletonAutoPatch
         {
             return false;
         }
-        auto& variants = variableValueSet->variantVariableValues;
+        auto& variants = *stl::adjust_pointer<RE::hkArray<RE::hkRefVariant>>(variableValueSet, 0x30);
         for(int i = 0; i < variants.size(); i++)
         {
             auto& variant = variants[i];
