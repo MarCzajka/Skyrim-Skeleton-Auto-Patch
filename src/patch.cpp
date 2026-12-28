@@ -89,7 +89,7 @@ namespace SkeletonAutoPatch
             bonePairMap.push_back(i);
         }
 
-        auto variableValueSet = stl::adjust_pointer<RE::hkRefPtr<RE::hkbVariableValueSet>>(&a_data->characterControllerSetup, 0x70)->get();
+        auto variableValueSet = a_data->characterPropertyValues.get();
         if (!variableValueSet)
         {
             return false;
